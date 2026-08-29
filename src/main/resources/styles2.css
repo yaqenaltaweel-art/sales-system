@@ -1,0 +1,338 @@
+/* =====================================================
+   GLOBAL (CHARCOAL BASE) — TEXT BRIGHTENED
+   ===================================================== */
+
+.root {
+    -fx-font-family: "Segoe UI", Arial;
+    -fx-font-size: 13px;
+
+    /* Charcoal palette */
+    -fx-bg-main: #2a2d33;        /* app background */
+    -fx-bg-surface: #32363d;     /* cards / tables */
+    -fx-bg-soft: #3a3f47;        /* headers */
+    -fx-border: #4b515b;
+
+    /* Navy accent */
+    -fx-navy: #1e293b;
+    -fx-navy-hover: #0f172a;
+
+    /* TEXT — brighter */
+    -fx-text-main: #f8fafc;      /* near-white */
+    -fx-text-muted: #e5e7eb;     /* light gray (readable) */
+
+    -fx-background-color: -fx-bg-main;
+    -fx-font-smoothing-type: lcd;
+}
+
+/* Default label text becomes readable */
+.label {
+    -fx-text-fill: -fx-text-main;
+}
+
+/* Prevent default white backgrounds */
+.pane, .vbox, .hbox, .border-pane,
+.stack-pane, .anchor-pane, .grid-pane {
+    -fx-background-color: transparent;
+}
+
+/* =====================================================
+   TAB PANE
+   ===================================================== */
+
+.tab-pane {
+    -fx-background-color: -fx-bg-main;
+}
+
+.tab-pane .tab-header-area,
+.tab-pane .tab-header-background,
+.tab-pane .tab-content-area {
+    -fx-background-color: -fx-bg-main;
+}
+
+/* Tabs */
+.tab {
+    -fx-background-color: -fx-bg-soft;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 8 8 0 0;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.tab:selected {
+    -fx-background-color: -fx-bg-surface;
+    -fx-border-color: -fx-navy;
+}
+
+.tab .tab-label {
+    -fx-text-fill: #f1f5f9;      /* brighter */
+    -fx-font-weight: bold;
+}
+
+.tab:selected .tab-label {
+    -fx-text-fill: #ffffff;
+}
+
+/* =====================================================
+   BUTTONS (NAVY ONLY)
+   ===================================================== */
+
+.button {
+    -fx-background-color: -fx-navy;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: -fx-navy-hover;
+
+    -fx-padding: 9 16;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: -fx-navy-hover;
+}
+
+.button:pressed {
+    -fx-background-color: #020617;
+}
+
+/* =====================================================
+   INPUTS / COMBOBOX
+   ===================================================== */
+
+.text-field,
+.combo-box,
+.combo-box-base,
+.date-picker {
+    -fx-background-color: -fx-bg-surface;
+    -fx-text-fill: #ffffff;      /* brighter */
+
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 10;
+}
+
+.text-field:focused,
+.combo-box:focused,
+.date-picker:focused {
+    -fx-border-color: -fx-navy;
+}
+
+/* Prompt text (placeholders) brighter */
+.text-field .prompt-text,
+.combo-box .prompt-text,
+.date-picker .prompt-text {
+    -fx-fill: #e5e7eb;
+}
+
+/* Dropdown lists */
+.list-view,
+.list-cell {
+    -fx-background-color: -fx-bg-surface;
+    -fx-text-fill: #ffffff;
+}
+
+/* Highlight selected item in dropdown */
+.list-cell:filled:selected {
+    -fx-background-color: rgba(30, 41, 59, 0.65);
+    -fx-text-fill: #ffffff;
+}
+
+/* =====================================================
+   TABLE VIEW
+   ===================================================== */
+
+.table-view {
+    -fx-background-color: -fx-bg-surface;
+    -fx-border-color: -fx-border;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+}
+
+/* Remove white viewport */
+.table-view .virtual-flow,
+.table-view .virtual-flow .viewport {
+    -fx-background-color: -fx-bg-surface;
+}
+
+/* Header background */
+.table-view .column-header-background {
+    -fx-background-color: -fx-bg-soft;
+    -fx-background-radius: 14 14 0 0;
+}
+
+/* Header cell */
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: -fx-border;
+}
+
+/* Header text — crisp and bright */
+.table-view .column-header .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 13.5px;
+    -fx-font-weight: 800;
+    -fx-font-family: "Segoe UI Semibold";
+}
+
+/* Rows */
+.table-row-cell {
+    -fx-background-color: transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: rgba(255, 255, 255, 0.04);
+}
+
+.table-row-cell:selected {
+    -fx-background-color: rgba(30, 41, 59, 0.55);
+}
+
+/* Cells */
+.table-cell {
+    -fx-text-fill: #ffffff;      /* brighter */
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 10;
+}
+
+/* =====================================================
+   SCROLLBARS
+   ===================================================== */
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: rgba(255,255,255,0.30);
+    -fx-background-radius: 8;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: rgba(255,255,255,0.45);
+}
+
+/* =====================================================
+   DIALOGS / ALERTS
+   ===================================================== */
+
+.dialog-pane {
+    -fx-background-color: -fx-bg-surface;
+    -fx-border-color: -fx-border;
+}
+
+.dialog-pane .label {
+    -fx-text-fill: #ffffff;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: -fx-bg-soft;
+}
+
+/* =====================================================
+   CRUD DIALOG (Add / Update / Delete / Search)
+   ===================================================== */
+
+.crud-dialog {
+    -fx-background-color: #32363d;   /* charcoal */
+    -fx-background-radius: 14;
+    -fx-border-color: #4b515b;
+    -fx-border-radius: 14;
+    -fx-padding: 18;
+}
+
+.crud-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 16px;
+    -fx-font-weight: 800;
+}
+
+.crud-subtitle {
+    -fx-text-fill: #f1f5f9;      /* brighter subtitle */
+    -fx-font-size: 12.5px;
+}
+
+/* Inputs inside dialogs */
+.crud-dialog .text-field,
+.crud-dialog .password-field,
+.crud-dialog .combo-box,
+.crud-dialog .combo-box-base,
+.crud-dialog .date-picker {
+    -fx-background-color: #3a3f47;
+    -fx-text-fill: #ffffff;
+
+    -fx-border-color: #4b515b;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+
+    -fx-padding: 9 12;
+}
+
+.crud-dialog .text-field:focused,
+.crud-dialog .password-field:focused,
+.crud-dialog .combo-box:focused,
+.crud-dialog .date-picker:focused {
+    -fx-border-color: #1e293b;
+}
+
+/* Buttons */
+.btn-action,
+.btn-save,
+.btn-update,
+.btn-search,
+.btn-confirm {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 800;
+
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #0f172a;
+
+    -fx-padding: 9 18;
+    -fx-cursor: hand;
+}
+
+.btn-action:hover,
+.btn-save:hover,
+.btn-update:hover,
+.btn-search:hover,
+.btn-confirm:hover {
+    -fx-background-color: #0f172a;
+}
+
+.btn-cancel {
+    -fx-background-color: #3a3f47;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #4b515b;
+
+    -fx-padding: 9 16;
+    -fx-cursor: hand;
+}
+
+.btn-cancel:hover {
+    -fx-background-color: #454b55;
+}
+
+.btn-delete {
+    -fx-background-color: #232831;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 800;
+
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #0f172a;
+
+    -fx-padding: 9 16;
+    -fx-cursor: hand;
+}
+
+.btn-delete:hover {
+    -fx-background-color: #0f172a;
+}
